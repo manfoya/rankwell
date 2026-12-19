@@ -5,7 +5,7 @@ UV := uv
 POSTGRES_USER ?= rankwell
 POSTGRES_DB ?= rankwell
 
-.PHONY: help sync up down reset logs psql test lint fmt build-cpp crawl index pagerank run-web clean
+.PHONY: help sync up down reset logs psql test lint fmt bench-bloom build-cpp crawl index pagerank run-web clean
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -36,6 +36,9 @@ lint: ## Vérifie le style et les erreurs statiques
 
 fmt: ## Formate le code Python
 	$(UV) run ruff format .
+
+bench-bloom: ## Mesure les performances du filtre de Bloom
+	$(UV) run python scripts/benchmark_bloom.py
 
 build-cpp: ## Configure et compile l'exécutable C++
 	cmake -S . -B build

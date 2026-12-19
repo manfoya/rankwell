@@ -36,3 +36,18 @@ def test_bloom_filter_uses_expected_parameters() -> None:
     assert bloom.m == expected_m == 9_586
     assert bloom.k == expected_k == 7
     assert len(bloom.table_bits) == (bloom.m + 7) // 8
+
+
+def test_bloom_filter_false_positive_rate_stays_near_target() -> None:
+    """Le taux de faux positifs doit rester proche de la cible."""
+    n = 10_000
+    bloom = BloomFilter(expected_items=n, false_positive_rate=0.01)
+
+    for i in range(n):
+        bloom.add(f"https://example.bj/page/{i}")
+
+    false_positives = sum(
+        bloom.might_contain(f"https://absent.bj/page/{i}") for i in range(n)
+    )
+
+    assert false_positives / n < 0.02
