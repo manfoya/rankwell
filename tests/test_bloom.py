@@ -10,8 +10,8 @@ from engine.crawler.bloom import BloomFilter
 
 def test_bloom_filter_has_no_false_negatives() -> None:
     """Un élément ajouté doit toujours être retrouvé."""
-    # TODO: Ajouter plusieurs éléments et vérifier que might_contain retourne True.
-    # TODO: Vérifier qu'un élément jamais ajouté retourne False (ou un faux positif).
+    # Ajouter plusieurs éléments et vérifier que might_contain retourne True.
+    # Vérifier qu'un élément jamais ajouté retourne False (ou un faux positif).
     bloom = BloomFilter(expected_items=1_000, false_positive_rate=0.01)
 
     assert bloom.might_contain("https://jamais-vu.bj") is False
@@ -25,7 +25,7 @@ def test_bloom_filter_has_no_false_negatives() -> None:
 
 def test_bloom_filter_uses_expected_parameters() -> None:
     """La taille m et le nombre de hachages k doivent suivre les formules."""
-    # TODO: Vérifier m et k pour n et p connus.
+    # Vérifier m et k pour n et p connus.
     n = 1_000
     p = 0.01
     bloom = BloomFilter(expected_items=n, false_positive_rate=p)

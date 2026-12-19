@@ -26,13 +26,13 @@ class BloomFilter:
         if not 0 < false_positive_rate < 1:
             raise ValueError("false_positive_rate doit être dans ]0, 1[")
 
-        # TODO: Calculer la taille optimale du tableau de bits :
-        #       m = - (n * ln(p)) / (ln(2)^2)
+        # Calculer la taille optimale du tableau de bits :
         self.m = ceil(-(expected_items * ln(false_positive_rate)) / (ln(2) ** 2))
-        # TODO: Calculer le nombre de fonctions de hachage :
-        #       k = (m / n) * ln(2)
+
+        # Calculer le nombre de fonctions de hachage :
         self.k = max(1, round((self.m / expected_items) * ln(2)))
-        # TODO: Initialiser un tableau de bits (par exemple bytearray) à zéro.
+        
+        # Initialiser un tableau de bits (par exemple bytearray) à zéro.
         self.table_bits = bytearray((self.m + 7) // 8)
         
     def _get_hash_positions(self, item: str) -> list[int]:
@@ -44,7 +44,7 @@ class BloomFilter:
         Returns:
             Liste de ``k`` indices dans le tableau de bits.
         """
-        # TODO: Combiner plusieurs hachages (par exemple hashlib) pour obtenir k positions.
+        # Combiner plusieurs hachages (par exemple hashlib) pour obtenir k positions.
         positions = []
         for i in range(self.k):
             url = item + str(i)
@@ -60,7 +60,7 @@ class BloomFilter:
         Args:
             item: Chaîne à marquer comme vue.
         """
-        # TODO: Mettre à 1 les k bits correspondant aux positions de 'item'.
+        # Mettre à 1 les k bits correspondant aux positions de 'item'.
         for position in self._get_hash_positions(item):
             self.table_bits[position // 8] |= 1 << (position % 8)
 
@@ -74,7 +74,7 @@ class BloomFilter:
             ``True`` si tous les k bits sont à 1, sinon ``False``. Un ``False``
             est garanti : l'élément n'a jamais été ajouté.
         """
-        # TODO: Retourner True si TOUS les k bits sont à 1, sinon False.
+        # Retourner True si TOUS les k bits sont à 1, sinon False.
         positions = self._get_hash_positions(item)
         for p in positions:
             octet_cible = p // 8
